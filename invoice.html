@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naliway — Sales Invoice</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Base Styles -->
+  <link rel="stylesheet" href="./css/main.css" />
+  <!-- Invoice Styles -->
+  <link rel="stylesheet" href="./css/create-invoice.css" />
+    
+        <style>
+        /*Navbar Control in Mobile*/
+/* =========================================================
+   MOBILE NAVBAR (TOPBAR) — Refined + Engaging (COMPILED)
+   ✅ Styling only (no logic changes)
+   ✅ Layout:
+      Row 1: Brand (LEFT) | Burger (RIGHT)
+      Row 2: Theme (LEFT) | User (RIGHT)
+   Put this at the VERY BOTTOM of main.css
+========================================================= */
+
+@media (max-width: 600px){
+
+  /* ---------- TOPBAR CONTAINER ---------- */
+  .topbar{
+    height: auto;
+    min-height: var(--topH);
+    padding: 10px 10px 12px;
+    gap: 10px;
+
+    display: flex;
+    flex-wrap: wrap;     /* enables 2-row layout */
+    align-items: center;
+
+    background: rgba(255,255,255,.80);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(12,28,55,.10);
+
+    /* subtle depth */
+    box-shadow: 0 10px 30px rgba(2,10,28,.06);
+  }
+
+  /* ---------- ROW 1: BRAND LEFT | BURGER RIGHT ---------- */
+  .topbar-left{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: 1;
+
+    justify-content: space-between;
+    min-width: 0;
+  }
+
+  /* Brand sits left */
+  .topbar-left .brand{
+    order: 1;
+    min-width: 0;
+  }
+
+  /* Burger goes right */
+  #sidebarToggle{
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* ---------- ROW 2: THEME LEFT | USER RIGHT ---------- */
+  .topbar-right{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: 2;
+
+    justify-content: space-between;
+    flex-wrap: nowrap;     /* no stacking */
+    min-width: 0;
+  }
+
+  /* ---------- CONTROLS (CONSISTENT TOUCH) ---------- */
+  .icon-btn{
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(2,10,28,.08);
+    transition: transform .12s ease, filter .2s ease, border-color .2s ease;
+  }
+  .icon-btn:active{ transform: scale(.98); }
+  .icon-btn:hover{ filter: brightness(1.02); }
+
+  /* ---------- BRAND (COMPACT + PREMIUM) ---------- */
+  .brand{
+    padding: 8px 10px;
+    border-radius: 16px;
+    gap: 10px;
+    min-width: 0;
+
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(12,28,55,.10);
+    box-shadow: 0 10px 24px rgba(2,10,28,.08);
+    transition: transform .12s ease, border-color .2s ease;
+  }
+  .brand:active{ transform: scale(.99); }
+  .brand:hover{ border-color: rgba(255,122,24,.22); }
+
+  .brand-mark{
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.25);
+  }
+
+  .brand-text{
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: .2px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* allow longer brand while still safe */
+    max-width: 62vw;
+  }
+
+  /* ---------- THEME BUTTON (ICON-FIRST) ---------- */
+  .theme-btn{
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    gap: 8px;
+
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(12,28,55,.10);
+    box-shadow: 0 10px 24px rgba(2,10,28,.08);
+    transition: transform .12s ease, border-color .2s ease, filter .2s ease;
+  }
+  .theme-btn:active{ transform: scale(.99); }
+  .theme-btn:hover{
+    border-color: rgba(255,122,24,.22);
+    filter: brightness(1.02);
+  }
+
+  .theme-dot{
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Hide label for space, keep aria-label */
+  .theme-label{ display: none; }
+
+  /* ---------- USER AREA (CLEAN, NO STACKING) ---------- */
+  .user-area{
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .user-btn{
+    width: 100%;
+    max-width: 320px;
+
+    height: 42px;
+    padding: 7px 10px;
+    border-radius: 14px;
+    gap: 8px;
+
+    background: rgba(255,255,255,.92);
+    border: 1px solid rgba(12,28,55,.10);
+    box-shadow: 0 10px 24px rgba(2,10,28,.08);
+
+    transition: transform .12s ease, border-color .2s ease, filter .2s ease;
+  }
+  .user-btn:active{ transform: scale(.99); }
+  .user-btn:hover{
+    border-color: rgba(11,61,122,.22);
+    filter: brightness(1.02);
+  }
+
+  .user-avatar{
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+  }
+
+  .user-name{
+    font-size: 12px;
+    font-weight: 900;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* allow more readable names */
+    max-width: 52vw;
+  }
+
+  .chevron{
+    font-size: 11px;
+    opacity: .85;
+  }
+
+  /* ---------- DROPDOWN (MOBILE-FRIENDLY) ---------- */
+  .dropdown{
+    top: 52px;
+    right: 0;
+    width: min(90vw, 280px);
+    border-radius: 18px;
+
+    box-shadow: 0 18px 55px rgba(2,10,28,.18);
+    border: 1px solid rgba(12,28,55,.10);
+
+    /* smoother motion */
+    transition: opacity .15s ease, transform .15s ease;
+  }
+
+  .dropdown-item{
+    padding: 14px 14px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(12,28,55,.08);
+  }
+
+  /* Safer touch hit-area */
+  .topbar-right > *{
+    touch-action: manipulation;
+  }
+
+  /* ---------- DARK MODE POLISH ---------- */
+  body.dark .topbar{
+    background: rgba(8, 10, 16, .70);
+    border-bottom: 1px solid rgba(241,245,255,.10);
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+  }
+
+  body.dark .brand,
+  body.dark .theme-btn,
+  body.dark .user-btn,
+  body.dark .icon-btn{
+    border-color: rgba(241,245,255,.12);
+    box-shadow: 0 14px 38px rgba(0,0,0,.35);
+    background: rgba(10, 14, 26, .72);
+  }
+
+  body.dark .user-avatar{
+    background: rgba(255,122,24,.10);
+    color: var(--orange2);
+  }
+
+  /* ---------- OPTIONAL: extra-tight screens ---------- */
+  @media (max-width: 360px){
+    .brand-text{ max-width: 56vw; }
+    .user-btn{ max-width: 260px; }
+  }
+}
+        
+        /* =========================================================
+   MOBILE NAVBAR LAYOUT REFINEMENT
+   Brand LEFT | Burger RIGHT
+   Profile RIGHT below burger
+========================================================= */
+
+@media (max-width:600px){
+
+  /* allow header to become 2 rows */
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  /* ---------------------------
+     ROW 1 : Brand + Burger
+  ---------------------------- */
+
+  .topbar-left{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    order:1;
+  }
+
+  .topbar-left .brand{
+    order:1;
+  }
+
+  #sidebarToggle{
+    order:2;
+    margin-left:auto;
+  }
+
+  /* ---------------------------
+     ROW 2 : Theme LEFT | Profile RIGHT
+  ---------------------------- */
+
+  .topbar-right{
+    width:100%;
+    display:flex;
+    align-items:center;
+    order:2;
+
+    justify-content:space-between;
+    margin-top:6px;
+  }
+
+  /* theme stays left */
+  .theme-btn{
+    order:1;
+  }
+
+  /* profile moves right under burger */
+  .user-area{
+    order:2;
+    margin-left:auto;
+    display:flex;
+    justify-content:flex-end;
+  }
+
+  .user-btn{
+    max-width:190px;
+  }
+
+}
+/*Navbar Control in Mobile*/
+
+    </style>
+</head>
+
+<body>
+  <!-- ========================= NAVBAR ========================= -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-gauge-high"></i></span>
+        <span class="brand-text">Nali<b>way</b></span>
+      </div>
+    </div>
+
+  
+
+      
+  </header>
+
+  <!-- ========================= APP WRAPPER ========================= -->
+  <div class="app">
+   <!-- =========================
+         SIDEBAR COMPONENT
+    ========================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-head">
+        <div class="sidebar-title">
+          <div class="chip"><i class="fa-solid fa-car"></i></div>
+          <div>
+            <div class="sidebar-name">Naliway Menu</div>
+            <div class="sidebar-sub">Parts • Lubricants • Services</div>
+          </div>
+        </div>
+
+        <div class="sidebar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="navSearch" type="search" placeholder="Search menu..." aria-label="Search menu">
+        </div>
+      </div>
+
+      <nav class="nav" id="navLinks">
+        <div class="nav-group">Core</div>
+        <a class="nav-link active" href="index.html">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="pos.html">
+          <i class="fa-solid fa-cash-register"></i><span>POS Sales</span>
+        </a>
+          <a class="nav-link" href="sales-all.html">
+          <i class="fa-solid fa-eye"></i><span>All Sales</span>
+        </a>
+           <a class="nav-link" href="customers.html">
+          <i class="fa-solid fa-id-card"></i><span>Add Customer</span>
+        </a>
+        <a class="nav-link" href="customers-all.html">
+          <i class="fa-solid fa-users"></i><span>All Customers</span>
+        </a>
+       <a class="nav-link" href="debtors.html">
+          <i class="fa-solid fa-hand-holding-dollar"></i><span>All Debtors</span>
+        </a>
+        <div class="nav-group">Inventory</div>
+        <a class="nav-link" href="products.html">
+          <i class="fa-solid fa-boxes-stacked"></i><span>Add Products / Parts</span>
+        </a>
+        <a class="nav-link" href="products-all.html">
+          <i class="fa-solid fa-eye"></i><span>View Products / Parts</span>
+        </a>   
+        <a class="nav-link" href="stock.html">
+          <i class="fa-solid fa-warehouse"></i><span>Stock Levels</span>
+        </a>
+        <a class="nav-link" href="purchase.html">
+          <i class="fa-solid fa-cart-shopping"></i><span>Purchase Orders</span>
+        </a>
+        <a class="nav-link" href="suppliers-add.html">
+          <i class="fa-solid fa-warehouse"></i>
+          <span>Add Supplier</span>
+        </a>
+          <a class="nav-link" href="suppliers.html">
+          <i class="fa-solid fa-truck-field"></i><span>Suppliers</span>
+        </a>
+        <div class="nav-group">Operations</div>
+        <a class="nav-link" href="returns.html">
+          <i class="fa-solid fa-rotate-left"></i><span>Returns & Refunds</span>
+        </a>
+        <a class="nav-link" href="expenses.html">
+          <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+        </a>
+
+        <div class="nav-group">Insights</div>
+        <a class="nav-link" href="reports.html">
+          <i class="fa-solid fa-chart-pie"></i><span>Reports</span>
+        </a>
+        <a class="nav-link" href="analytics.html">
+          <i class="fa-solid fa-wave-square"></i><span>Analytics</span>
+        </a>
+
+        <div class="nav-group">System</div>
+        <a class="nav-link" href="settings.html">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </a>
+        <a class="nav-link" href="users.html">
+          <i class="fa-solid fa-user-shield"></i><span>Users & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>System Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========================= MAIN CONTENT ========================= -->
+    <main class="content" id="content">
+      <section class="invoice-page">
+
+        <section class="invoice-card">
+
+          <!-- ===== Deep Blue Header (Top 30%) ===== -->
+          <header class="invoice-hero">
+            <div class="invoice-hero-title">
+              <h1>SAID AUTOMOBILES</h1>
+              <p class="invoice-hero-sub">TAX INVOICE</p>
+            </div>
+
+            <div class="invoice-hero-grid">
+              <!-- Business -->
+              <div class="invoice-hero-left">
+                <div class="biz-block">
+                  <div class="biz-name">Said AutoMobile</div>
+                  <div class="biz-lines">
+                    Sudani Street<br>
+                    P.O Box 200500<br>
+                    Temeke, Dar es Salaam
+                  </div>
+                </div>
+
+                <div class="biz-block">
+                  <div class="biz-lines">
+                    <b>Contact:</b> +255 675 890 117<br>
+                    <b>Email:</b> info@saidautos.co.tz<br>
+                    <b>Website:</b> www.saidautomobile.co.tz<br>
+                    <b>TIN:</b> 123-456-789
+                  </div>
+                </div>
+              </div>
+
+              <!-- Client -->
+              <div class="invoice-hero-right">
+                <div class="billto-head">
+                  <span class="billto-title">Bill To</span>
+                  <span class="billto-badge">Customer</span>
+                </div>
+
+                <div class="billto-lines" id="billToPreview">
+                  <div>Client Name</div>
+                  <div>+255 7xx xxx xxx</div>
+                  <div>TIN: —</div>
+                  <div>Dar es Salaam, Tanzania</div>
+                </div>
+
+                <div class="hero-meta">
+                  <div class="meta-chip">
+                    <span>Invoice No</span>
+                    <b id="invoiceNumber">INV-2026-0001</b>
+                  </div>
+                  <div class="meta-chip">
+                    <span>Date</span>
+                    <b id="invoiceDate">27 Jan 2026</b>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </header>
+
+          <!-- ===== White Body ===== -->
+          <div class="invoice-body">
+
+            <!-- ===== Items ===== -->
+            <section class="invoice-section">
+              <div class="section-head">
+                <h2>Invoice Items</h2>
+                <div class="section-sub">Swipe the table on small screens to view all columns.</div>
+              </div>
+
+              <!-- Isolated Scroll Area (only this scrolls horizontally) -->
+              <div class="invoice-table-wrap" role="region" aria-label="Invoice items table">
+                <div class="table-scroll-hint" aria-hidden="true">
+                  <i class="fa-solid fa-hand-pointer"></i>
+                  <span>Swipe to view more</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="invoice-table-scroll" tabindex="0">
+                  <table class="invoice-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Unit Price</th>
+                        <th class="num">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Oil Filter – Toyota Hilux</td>
+                        <td class="num">2</td>
+                        <td class="num">32,000</td>
+                        <td class="num">64,000</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Engine Oil 20W-50 (4L)</td>
+                        <td class="num">1</td>
+                        <td class="num">75,000</td>
+                        <td class="num">75,000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Calculation (must follow immediately after items on mobile) ===== -->
+            <section class="invoice-summary" aria-label="Invoice totals">
+              <div class="sum-row"><span>Sub Total</span><b id="subTotal">139,000</b></div>
+              <div class="sum-row"><span>Discount</span><b id="discount">10,000</b></div>
+              <div class="sum-row"><span>VAT (18%)</span><b id="vat">23,220</b></div>
+              <div class="sum-grand">
+                <span>Grand Total</span>
+                <b id="grandTotal">152,220 TZS</b>
+              </div>
+            </section>
+
+            <!-- ===== Payment Mode (after calculation) ===== -->
+            <section class="invoice-section">
+              <div class="section-head">
+                <h2>Payment Method</h2>
+                <div class="section-sub">Choose one option to show the relevant payment details.</div>
+              </div>
+
+              <div class="payment-methods" id="paymentMethods">
+                <label class="pay-opt"><input type="radio" name="pay" value="cash" checked> <span>Cash</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="bank"> <span>Bank</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="mobile"> <span>Mobile Money</span></label>
+                <label class="pay-opt"><input type="radio" name="pay" value="credit"> <span>Credit</span></label>
+              </div>
+
+              <div class="payment-details" id="payCash">
+                <b>Cash Payment</b><br>
+                Received by: Cashier<br>
+                Reference: — (optional)
+              </div>
+
+              <div class="payment-details" id="payBank" hidden>
+                <b>Bank Details</b><br>
+                Bank: CRDB Bank PLC<br>
+                Account Name: Said Automobile<br>
+                Account No: 01J123456789
+              </div>
+
+              <div class="payment-details" id="payMobile" hidden>
+                <b>Mobile Money</b><br>
+                M-Pesa / TigoPesa / AirtelMoney<br>
+                Number: +255 675 890 117<br>
+                Name: Said Automobile
+              </div>
+
+              <div class="payment-details" id="payCredit" hidden>
+                <b>Credit Terms</b><br>
+                Due Date: —<br>
+                Approved By: —<br>
+                Notes: Payment due within agreed terms.
+              </div>
+            </section>
+
+            <!-- ===== Notice ===== -->
+            <div class="invoice-notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>
+                <b>Notice:</b> Goods once sold will not be returned unless damaged or incorrect.
+                Returns must be made within 48 hours with original receipt.
+              </p>
+            </div>
+          </div>
+
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================= FOOTER ========================= -->
+   <footer class="footer">
+    <div>© <span id="year"></span> Naliway</div>
+    <div>Powered by <b>Naleng</b></div>
+  </footer>
+
+  <!-- Chart.js (optional - keep for your dashboard pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- App JS -->
+  <script src="./js/main.js" defer></script>
+  <script src="./js/invoice.js" defer></script>
+    <script>
+     /* =========================================================
+   NAVBAR CONTROLS + THEME TOGGLE
+   Adds functional logic for:
+   - Sidebar toggle
+   - Theme switch
+   - Mobile sidebar behavior
+   - Accessibility states
+========================================================= */
+
+(function(){
+
+  /* -----------------------------
+     SIDEBAR TOGGLE
+  ------------------------------*/
+  function setupNavbarToggle(){
+
+    const sidebar = document.getElementById("sidebar");
+    const toggle  = document.getElementById("sidebarToggle");
+
+    if(!sidebar || !toggle) return;
+
+    toggle.addEventListener("click", function(e){
+      e.stopPropagation();
+
+      const isOpen = sidebar.classList.toggle("open");
+
+      toggle.setAttribute("aria-expanded", isOpen);
+
+      if(isOpen){
+        document.body.classList.add("sidebar-open");
+      }else{
+        document.body.classList.remove("sidebar-open");
+      }
+    });
+
+    /* close sidebar when clicking outside (mobile UX) */
+    document.addEventListener("click", function(e){
+      if(
+        sidebar.classList.contains("open") &&
+        !sidebar.contains(e.target) &&
+        !toggle.contains(e.target)
+      ){
+        sidebar.classList.remove("open");
+        document.body.classList.remove("sidebar-open");
+        toggle.setAttribute("aria-expanded","false");
+      }
+    });
+
+    /* close sidebar when menu item clicked (mobile) */
+    const links = sidebar.querySelectorAll(".nav-link");
+
+    links.forEach(link=>{
+      link.addEventListener("click", ()=>{
+        if(window.innerWidth <= 900){
+          sidebar.classList.remove("open");
+          document.body.classList.remove("sidebar-open");
+          toggle.setAttribute("aria-expanded","false");
+        }
+      });
+    });
+
+  }
+
+
+  /* -----------------------------
+     THEME TOGGLE (LIGHT / DARK)
+  ------------------------------*/
+  function setupThemeToggle(){
+
+    const btn = document.getElementById("themeToggle");
+
+    if(!btn) return;
+
+    const root = document.body;
+
+    const STORAGE_KEY = "naliway-theme";
+
+    function applyTheme(theme){
+
+      if(theme === "dark"){
+        root.classList.add("dark");
+      }else{
+        root.classList.remove("dark");
+      }
+
+      localStorage.setItem(STORAGE_KEY, theme);
+
+      btn.setAttribute("aria-pressed", theme === "dark");
+    }
+
+    /* load saved theme */
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if(saved){
+      applyTheme(saved);
+    }else{
+
+      /* auto detect system theme */
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      applyTheme(prefersDark ? "dark" : "light");
+    }
+
+    /* toggle theme */
+    btn.addEventListener("click", function(){
+
+      const isDark = root.classList.contains("dark");
+
+      applyTheme(isDark ? "light" : "dark");
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     NAVBAR SHADOW ON SCROLL
+  ------------------------------*/
+  function setupNavbarScrollEffect(){
+
+    const topbar = document.getElementById("topbar");
+
+    if(!topbar) return;
+
+    window.addEventListener("scroll", ()=>{
+
+      if(window.scrollY > 10){
+        topbar.classList.add("scrolled");
+      }else{
+        topbar.classList.remove("scrolled");
+      }
+
+    });
+
+  }
+
+
+  /* -----------------------------
+     INITIALIZE NAVBAR FEATURES
+  ------------------------------*/
+  function initializeNavbar(){
+
+    setupNavbarToggle();
+    setupThemeToggle();
+    setupNavbarScrollEffect();
+
+  }
+
+  document.addEventListener("DOMContentLoaded", initializeNavbar);
+
+})();
+    </script>
+</body>
+</html>
